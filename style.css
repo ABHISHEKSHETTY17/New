@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+button {
+  margin-top: 40vh;
+  padding: 18px 36px;
+  font-size: 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 36px;
+  animation: shake 0.15s infinite;
+}
+
+/* Screen shake = fake lag */
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(4px,-4px); }
+  50% { transform: translate(-4px,4px); }
+  75% { transform: translate(4px,4px); }
+  100% { transform: translate(0,0); }
+}
+
+/* Fast but SAFE flashing */
+.flash {
+  animation: flash 0.4s infinite;
+}
+
+@keyframes flash {
+  0%   { background: red; }
+  25%  { background: blue; }
+  50%  { background: white; color: black; }
+  75%  { background: green; }
+  100% { background: black; color: white; }
+}
